@@ -41,7 +41,7 @@ VectorXd b = VectorXd::Random(x.cols());
 
 ## Loss Function
 
-The loss function measures the error between the estimated regression equation and the true regression equation. In OLS, we construct the loss function using the Mean Squared Error (MSE):
+The loss function measures how much the model's predicted outputs differ from the observed outputs. In OLS, we construct the loss function using the Mean Squared Error (MSE):
 
 $$
 \begin{aligned}
