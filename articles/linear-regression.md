@@ -29,11 +29,15 @@ $x_1$ | $x_2$ | $y$
 
 We will first define the variables as shown below. Referring to table 1, the input matrix $X$ has 5 rows and 2 data columns. We include a column of ones in the input matrix for the intercept. Therefore, $X$ has dimensions 5 x 3, while the output vector $y$ has dimensions 5 x 1. Consequently, the vector $\beta$ has dimensions 3 x 1. We represent $\beta$ by the variable $b$.
 
+{% raw %}
+
 ```cpp
 MatrixXd x {{1.0, 1.09, 0.92}, {1.0, 2.05, 4.45}, {1.0, 3.04, 8.88}, {1.0, 4.16, 16.56}, {1.0, 5.09, 25.1}};
 VectorXd y {{1.03, 1.87, 2.91, 3.83, 5.04}};
 VectorXd b = VectorXd::Random(x.cols());
 ```
+
+{% endraw %}
 
 ## Loss Function
 
@@ -52,19 +56,27 @@ The second and the third equations are the MSE in linear algebra notation, which
 
 We can calculate the residual as given below.
 
+{% raw %}
+
 ```cpp
 VectorXd calculate_residual(const MatrixXd& x, const VectorXd& y, const VectorXd& b) {
     return y - x*b;
 }
 ```
 
+{% endraw %}
+
 Using the residual, we can calculate the loss using the function below.
+
+{% raw %}
 
 ```cpp
 double calculate_loss(const VectorXd& residual) {
     return residual.squaredNorm() / residual.size();
 }
 ```
+
+{% endraw %}
 
 ## Minimising the Loss Function
 
@@ -102,6 +114,8 @@ $$
 
 The implementation of gradient descent is given below. We have two conditions for ending the gradient descent. The first condition is the number of iterations, which we set as 100,000. The second condition is the gradient tolerance, which represents how far the gradient can be from 0 to stop. We also calculate the residual once before the loop to ensure the residual has a valid value at the first iteration.
 
+{% raw %}
+
 ```cpp
 VectorXd residual = calculate_residual(x, y, b);
 VectorXd grad;
@@ -119,6 +133,8 @@ for (int i = 0; i < num_iter; i++) {
 }
 ```
 
+{% endraw %}
+
 ## Metrics
 
 At the end of the loop, we calculate the loss and the $R^2$ value. We also output the estimated values of $\hat\beta$. $R^2$ is the coefficient of determination and it explains the proportion of variation in $y$ explained by the regression model. The formula for the $R^2$ value is:
@@ -132,6 +148,8 @@ $$
 
 Where SSE is the sum of squared errors and TSS is the total sum of squares.
 
+{% raw %}
+
 ```cpp
 double loss = calculate_loss(residual);
 double y_mean = y.mean();
@@ -142,6 +160,8 @@ cout << "Loss: " << loss << endl;
 cout << "Coefficients: \n" << b << endl;
 cout << "R-squared: " << 1 - sum_of_squared_errors / total_sum_of_squares << endl;
 ```
+
+{% endraw %}
 
 Running the code gives the following output:
 
