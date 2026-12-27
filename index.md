@@ -1,3 +1,8 @@
+---
+layout: default
+title: Contents
+---
+
 # Contents
 
 ## ML Models
