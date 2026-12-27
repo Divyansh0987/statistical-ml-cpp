@@ -91,8 +91,8 @@ We will derive the both the Normal Equation and gradient descent, but we will us
 
 The loss function is minimised when the gradient of the loss function with respect to the regression coefficient $\hat\beta$ ($\nabla_{\hat\beta}{L}$) equals 0.
 
-> [!NOTE]
-> The product rule for vector functions is $\nabla_{x} (u^Tv) = (\frac{\partial u}{\partial x})^T v + (\frac{\partial v}{\partial x})^T u$.
+{: .note }
+The product rule for vector functions is $\nabla_{x} (u^Tv) = (\frac{\partial u}{\partial x})^T v + (\frac{\partial v}{\partial x})^T u$.
 
 $$
 \begin{aligned}
