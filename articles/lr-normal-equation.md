@@ -31,7 +31,7 @@ If the input matrix $X$ has linearly dependent columns, then there exists no inv
 >
 > Matrix $A$ is invertible if the equation $Ax=b$ has a unique solution. Alternatively, $A$ is invertible if the equation $Ax=\vec0$ only has $x=\vec0$ as a solution, where $\vec0$ is the zero vector.
 
-We denote row $i$ and column $j$ of $X$ as $(X)_{ij}$. Let, $x_m$ be a column of $X$ that is linearly dependent on other columns of $X$, where $x_m = \sum_{j≠m} k_j x_j$. Matrix multiplication for $X^T X$ gives us,
+We denote row $i$ and column $j$ of $X$ as $X_{ij}$. Let $x_m$ be a column of $X$ that is linearly dependent on other columns of $X$, where $x_m = \sum_{j \ne m} k_j x_j$. Matrix multiplication for $X^T X$ gives us,
 
 $$
 (X^T X)_{ij} = x_i^T x_j
@@ -42,18 +42,18 @@ We substitute $j=m$, and we get column $m$ of $X^T X$,
 $$
 \begin{align*}
 (X^T X)_{im} &= x_i^T x_m \\
-            &= x_i^T (\sum_{j≠m} k_j x_j) \\
-            &= \sum_{j≠m} k_j (x_i^T x_j) \\
-            &= \sum_{j≠m} k_j (X^T X)_{ij}
+            &= x_i^T (\sum_{j\ne m} k_j x_j) \\
+            &= \sum_{j\ne m} k_j (x_i^T x_j) \\
+            &= \sum_{j\ne m} k_j (X^T X)_{ij}
 \end{align*}
 $$
 
-We see that column m ($C_m$) of $X^T X$, is a linear combination of columns in $X^T X$. Therefore, applying the operation,
+We see that column m ($C_m$) of $X^T X$ is a linear combination of columns in $X^T X$. Therefore, applying the operation,
 
 $$
-C_m \leftarrow C_m - \sum_{j≠m} k_j C_j
+C_m \leftarrow C_m - \sum_{j\ne m} k_j C_j
 $$
 
 Column $m$, $C_m$, becomes the zero vector. Having a zero vector in a matrix means the determinant is zero. Therefore, the inverse of $X^T X$ does not exist. This concludes the proof.
 
-If $X$ has highly correlated columns (multicollinearity) and no linearly dependent columns, then the inverse $(X^T X)^{-1}$ exists, but the regression coefficients become unstable and sensitive to small changes in the data. Therefore, low correlation between the columns in $X$ is preferable. Dimension reduction algorithms such as PCA can help with multicolinearity by projecting the input space X to a smaller subspace with uncorrelated columns.
+If $X$ has highly correlated columns (multicollinearity) and no linearly dependent columns, then the inverse $(X^T X)^{-1}$ exists, but the regression coefficients become unstable and sensitive to small changes in the data. Therefore, low correlation between the columns in $X$ is preferable. Dimension reduction algorithms such as PCA can help with multicolinearity by projecting the input space $X$ to a smaller subspace with uncorrelated columns.
