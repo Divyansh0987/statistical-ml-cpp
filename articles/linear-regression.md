@@ -7,11 +7,19 @@ This article focuses on Ordinary Least Squares (OLS) Linear Regression. More spe
 Linear Regression takes the form:
 
 $$
-y=X\beta
+y=X\beta + \epsilon
 \tag{1}
 $$
 
-Here, $y$ is a vector containing the output values, $X$ is the input matrix, and $\beta$ is a vector containing the regression coefficients. The goal of linear regression is to estimate the vector $\beta$ given the input matrix $X$ and the output vector $y$. The estimate of vector $\beta$ is denoted as $\hat\beta$ and the estimate of $y$ is denoted as $\hat y$.
+Here, $y$ is a vector containing the output values, $X$ is the input matrix, and $\beta$ is a vector containing the regression coefficients. The goal of linear regression is to estimate the vector $\beta$ given the input matrix $X$ and the output vector $y$. $\epsilon$ is the error indepedent of $X$.
+
+The estimate of the linear regression equation is written as,
+
+$$
+\hat y = X \hat \beta
+$$
+
+Where, the estimate of vector $\beta$ is denoted as $\hat\beta$, the estimate of $y$ is denoted as $\hat y$.
 
 I will use this synthetic dataset to demonstrate linear regression:
 
@@ -44,12 +52,11 @@ VectorXd b = VectorXd::Random(x.cols());
 The loss function measures how much the model's predicted outputs differ from the observed outputs. In OLS, we construct the loss function using the Mean Squared Error (MSE):
 
 $$
-\begin{aligned}
+\begin{align*}
 L(\hat\beta) &= \frac{\sum_{i=1}^n (y_i - \hat y_i)^2}{n} \\
             &= \frac{(Y-\hat Y)^T(Y-\hat Y)}{n} \\
-            &= \frac{(Y-X\hat\beta)^T(Y-X\hat\beta)}{n}
-\end{aligned}
-\tag{2}
+            &= \frac{(Y-X\hat\beta)^T(Y-X\hat\beta)}{n} \tag{2}
+\end{align*}
 $$
 
 The second and the third equations are the MSE in linear algebra notation, which we will be using moving forward. Here, $Y$ is the output vector from the dataset, $\hat Y$ is the estimate of the output vector, the difference $Y-X\hat\beta$ is the residual, and n is the number of data points.
@@ -80,12 +87,7 @@ double calculate_loss(const VectorXd& residual) {
 
 ## Minimising the Loss Function
 
-The best estimate of the regression equation occurs when the loss function is minimised. There are two methods to mimimise the loss function:
-
-1) Using the Normal Equation.
-2) Gradient Descent.
-
-We will derive the both the Normal Equation and gradient descent, but we will use gradient descent for the regression in this article.
+The best estimate of the regression equation occurs when the loss function is minimised. The loss function can be minimised using different approaches. In this article, we introduce and derive the Normal Equation and explore Gradient Descent as a method for implementing linear regression.
 
 ### Normal Equation Derivation
 
@@ -95,21 +97,25 @@ The loss function is minimised when the gradient of the loss function with respe
 The product rule for vector functions is $\nabla_{x} (u^Tv) = (\frac{\partial u}{\partial x})^T v + (\frac{\partial v}{\partial x})^T u$.
 
 $$
-\begin{aligned}
+\begin{align*}
 \nabla_{\hat\beta}{L} &= \frac{(-X)^T(Y-X\hat\beta) + (-X)^T(Y-X\hat\beta)}{n} \\
-                    &= \frac{-2X^T(Y-X\hat\beta)}{n}
-\end{aligned}
-\tag{3}
+                    &= \frac{-2X^T(Y-X\hat\beta)}{n} \tag{3}
+\end{align*}
 $$
 
-Equating the gradient to 0 and solving for $\hat\beta$ gives $\hat\beta = (X^T X)^{-1} X^T Y$.
+Equating the gradient to 0 and solving for $\hat\beta$ gives,
+
+$$
+\hat\beta = (X^T X)^{-1} X^T Y
+\tag{4}
+$$
 
 ### Gradient Descent
 
 Gradient descent involves iterating the value of $\hat\beta$ until we reach the minimum of the loss function. We define $\eta$ as the learning rate, which can be thought of as the degree of effect of the gradient on $\hat\beta$ at every iteration. Thus, we iterate $\hat\beta$ as follows:
 
 $$
-\hat\beta_2 = \hat\beta_1 - \nabla_{\hat\beta}{L}*\eta
+\hat\beta_2 = \hat\beta_1 - \nabla_{\hat\beta}{L}*\eta \tag{5}
 $$
 
 The implementation of gradient descent is given below. We have two conditions for ending the gradient descent. The first condition is the number of iterations, which we set as 100,000. The second condition is the gradient tolerance, which represents how far the gradient can be from 0 to stop. We also calculate the residual once before the loop to ensure the residual has a valid value at the first iteration.
@@ -140,10 +146,10 @@ for (int i = 0; i < num_iter; i++) {
 At the end of the loop, we calculate the loss and the $R^2$ value. We also output the estimated values of $\hat\beta$. $R^2$ is the coefficient of determination and it explains the proportion of variation in $y$ explained by the regression model. The formula for the $R^2$ value is:
 
 $$
-\begin{aligned}
+\begin{align*}
 R^2 &= 1 - \frac{SSE}{TSS} \\
-    &= 1 - \frac{\sum_{i=1}^{n} (y_i - \hat y_i)^2}{\sum_{i=1}^{n} (y_i - \bar y)^2}
-\end{aligned}
+    &= 1 - \frac{\sum_{i=1}^{n} (y_i - \hat y_i)^2}{\sum_{i=1}^{n} (y_i - \bar y)^2} \tag{6}
+\end{align*}
 $$
 
 Where SSE is the sum of squared errors and TSS is the total sum of squares.
